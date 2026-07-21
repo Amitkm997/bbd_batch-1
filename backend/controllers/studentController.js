@@ -1,7 +1,5 @@
-export const register=(req,res)=>{
-    res.send("This is Register page")
-}
 
-export const login=(req,res)=>{
-    res.send("This is Login page")
+
+export const regiseter=(req,res)=>{
+    res.send("Student Registered successfully")
 }
