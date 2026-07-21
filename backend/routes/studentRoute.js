@@ -5,6 +5,6 @@ import { regiseter } from '../controllers/studentController.js';
 
 const router=express.Router();
 
-router.get('/',regiseter)
+router.post('/register',regiseter)
 
 export default router;

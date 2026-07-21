@@ -1,5 +1,9 @@
+import Student from "../models/student.js";
 
+export const regiseter=async(req,res)=>{
+    try{
 
-export const regiseter=(req,res)=>{
-    res.send("Student Registered successfully")
+    }catch(error){
+        console.log(error)
+    }
 }

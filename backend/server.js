@@ -1,10 +1,19 @@
 import express from 'express';
 import studentRoute from './routes/studentRoute.js'
+import dotenv from 'dotenv'
+import { connectDB } from './config/db.js';
+
 const app=express();
-const port=5000;
+
+
+
+dotenv.config();
+connectDB();
+app.use(express.json())
+const PORT=process.env.PORT;
 
 app.use('/student',studentRoute)
 
-app.listen(port,()=>{
-    console.log(`Server running on port ${port}`);
+app.listen(PORT,()=>{
+    console.log(`Server running on port ${PORT}`);
 })
