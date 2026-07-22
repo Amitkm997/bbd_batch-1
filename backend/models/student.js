@@ -22,10 +22,7 @@ const studentSchema=new mongoose.Schema(
             type:String,
             required:true
         }
-    }
+    },{timestamps:true}
 )
-
-
 const Student=mongoose.model('student',studentSchema);
-
 export default Student;
