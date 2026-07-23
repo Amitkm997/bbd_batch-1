@@ -6,7 +6,7 @@ import bcrypt from 'bcrypt'
 export const regiseter = async (req, res) => {
     try {
         //  console.log(req.body)
-        const { name, email, password, course, skills } = req.body
+        const { name, email, password, course, skills,role } = req.body
         if (!name) {
             return res.status(400).json({
                 message: "Please provide name"
@@ -59,7 +59,8 @@ At least 1 special character
             email,
             password: hashedPassword,
             course,
-            skills
+            skills,
+            role
         });
         return res.status(200).json({
             success: true,
@@ -121,5 +122,96 @@ export const login=async(req,res)=>{
                 message:error.message
             }
         )
+    }
+}
+
+export const getAllUsers=async(req,res)=>{
+    try{
+           let students=await Student.find();
+           if(students.length==0){
+            return res.status(404).json({
+                message:"No Data Found"
+            })
+           }
+
+           console.log(`No of registered students ${students.length}`)
+           return res.status(200).json({
+              success:true,
+              message:"Received all students",
+              students:students
+           })
+    }catch(error){
+        return res.status(500).json({
+            success:false,
+            mewssage:error.message
+        })
+    }
+}
+
+export const updateUser=async(req,res)=>{
+    try{       
+         const{id}=req.params
+         
+         const student=await Student.findByIdAndUpdate(id,req.body,{new:true});
+
+         if(!student){
+            return res.status(404).json({
+            success:false,
+            message:"No user found",
+            
+         })
+         }
+         console.log(student)
+         return res.status(201).json({
+            success:true,
+            message:"user updated successfully",
+            student:student
+         })
+        
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message:error.message
+        })
+    }
+}
+
+export const deleteUser=async(req,res)=>{
+    try{
+        console.log(req.user)
+        const{id}=req.params
+        const student=await Student.findByIdAndDelete(id);
+        return res.status(204).json({
+            success:true,
+            mesassge:"Student Deleted successfully"
+        })
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message:error.message
+        })
+    }
+}
+
+export const findUserById=async(req,res)=>{
+    try{
+        const{id}=req.params;
+
+        const student=await Student.findById(id);
+        if(!student){
+            return res.status(400).json({
+                message:"No user found with this id"
+            })
+        }
+        return res.status(200).json({
+            success:true,
+            message:"Student found successfully",
+            student:student
+        })
+    }catch(error){
+        return res.status(500).json({
+            success:true,
+            message:error.mesassge
+        })
     }
 }
