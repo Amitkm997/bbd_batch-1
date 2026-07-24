@@ -180,8 +180,17 @@ export const deleteUser=async(req,res)=>{
     try{
         console.log(req.user)
         const{id}=req.params
+
+        const validId=await Student.findById(id);
+        if(!validId){
+            return res.status(400).json({
+                success:false,
+                message:"student not found"
+            })
+        }
         const student=await Student.findByIdAndDelete(id);
-        return res.status(204).json({
+        
+        return res.status(200).json({
             success:true,
             mesassge:"Student Deleted successfully"
         })
