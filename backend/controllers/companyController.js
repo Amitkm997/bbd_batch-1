@@ -1,4 +1,5 @@
 import Company from "../models/company.js";
+import Student from "../models/student.js";
 
 export const addCompany =async(req,res)=>{
     try{
@@ -147,6 +148,62 @@ export const deleteCompany=async(req,res)=>{
           success:true,
           message:"company Delted successfully",
        })
+    }catch(error){
+        return res.status(500).json({
+            success:false,
+            message:eroor.message
+        })
+    }
+}
+
+export const applyCompanies=async(req,res)=>{
+    try{
+        const{id,email}=req.user;
+        const{compId}=req.params;
+
+        //find student
+        const student=await Student.findById(id);
+        
+        if(!student){
+            return res.status(400).json({
+                success:false,
+                message:"No user found"
+            })
+        }
+
+        //find companies
+        const company=await Company.findById(compId);
+
+        if(!company){
+            return res.status(400).json({
+                success:false,
+                message:"No user found"
+            })
+        }
+
+        //check already applied
+        if(student.appliedCompanies.includes(compId)){
+            return res.status(400).json({
+                success:false,
+                message:"Already appied to this job"
+            })
+        } 
+
+        console.log(student)
+
+        student.appliedCompanies.push(compId);
+        company.appliedStudents.push(id);
+
+        await student.save();
+        await company.save();
+
+        return res.status(200).json({
+            success:true,
+            message:"Successfully Applied to this company",
+            student,
+            company
+        })
+
     }catch(error){
         return res.status(500).json({
             success:false,

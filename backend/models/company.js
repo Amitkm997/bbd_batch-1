@@ -19,6 +19,12 @@ const companySchema=new mongoose.Schema({
     },
     description:{
         type:String
-    }
+    },
+    appliedStudents:[
+                {
+                    type:mongoose.Schema.Types.ObjectId,
+                    ref:"company"
+                }
+         ]
 },{timestamps:true})
 export default mongoose.model('company',companySchema);

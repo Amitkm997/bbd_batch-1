@@ -14,6 +14,7 @@ export const verifyToken=(req,res,next)=>{
 
        let decodeToken=jwt.verify(authToken,"this is a secret key");
        req.user=decodeToken;
+    //    console.log(decodeToken)
        next()
    }catch(error){
     return res.status(500).json({

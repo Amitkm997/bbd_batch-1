@@ -25,7 +25,13 @@ const studentSchema=new mongoose.Schema(
         role:{
             type:String,
             default:"student"
-        }
+        },
+        appliedCompanies:[
+            {
+                type:mongoose.Schema.Types.ObjectId,
+                ref:"company"
+            }
+        ]
     },{timestamps:true}
 )
 const Student=mongoose.model('student',studentSchema);
