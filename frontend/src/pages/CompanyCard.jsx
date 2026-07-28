@@ -57,7 +57,7 @@ function CompanyCard({id,name,salaryPackage,location,role}){
           </span>
 
           <span className="text-gray-700 font-semibold">
-            Bangalore
+            {location}
           </span>
 
         </div>

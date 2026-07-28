@@ -112,7 +112,7 @@ export const login=async(req,res)=>{
 
         return res.status(200).json({
             success:true,
-            message:"Token generated successfully",
+            message:"Login Successfully",
             token:token
         })
     }catch(error){
@@ -178,7 +178,6 @@ export const updateUser=async(req,res)=>{
 
 export const deleteUser=async(req,res)=>{
     try{
-        console.log(req.user)
         const{id}=req.params
 
         const validId=await Student.findById(id);

@@ -10,6 +10,7 @@ app.use(cors({
     origin:"http://localhost:5173",
     credentials:true
 }))
+
 dotenv.config();
 connectDB();
 app.use(express.json())
